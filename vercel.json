@@ -1,14 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
+  "headers": [
     {
-      "src": "/(.*)",
-      "dest": "/manutencao.html",
-      "status": 503,
-      "headers": {
-        "Cache-Control": "no-store, max-age=0",
-        "Retry-After": "3600"
-      }
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
