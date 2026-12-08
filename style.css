@@ -751,3 +751,12 @@ body.preload .reveal{
     justify-content: flex-start;
   }
 }
+/* Nova Dom Ruiz: fotos e combos */
+.service-media{height:190px;display:grid;grid-template-columns:1fr;overflow:hidden;background:#102b45;border-bottom:1px solid rgba(255,255,255,.12)}
+.service-media--pair{grid-template-columns:1.12fr 1fr;gap:3px}
+.service-media img{width:100%;height:190px;min-width:0;object-fit:cover;display:block;transition:transform .35s ease}
+.service-media img[src$='.svg']{object-fit:contain;background:#102b45}
+.card:hover .service-media img{transform:scale(1.035)}
+.cards .card{display:flex;flex-direction:column}.cards .card__body{display:flex;flex:1;flex-direction:column}.cards .linkBtn{margin-top:auto;align-self:flex-start}
+.space-layout{display:flex;flex-direction:column;gap:24px;align-items:center}.space-intro{width:100%;max-width:760px;text-align:center}.space-intro .max{margin-inline:auto}.space-intro .hero__actions{justify-content:center}.space-intro .spaceMini{max-width:500px;margin:18px auto;text-align:left}.space-video-panel{width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}.spaceVideoBox.spaceVideoBox--wide{width:100%;aspect-ratio:910 / 512;height:auto;max-width:none;margin:0 auto}.spaceVideoBox--wide .spaceVideo{object-fit:contain;width:100%;height:100%}
+@media(max-width:600px){.service-media,.service-media img{height:180px}.space-video-panel{padding:10px}.space-layout{gap:18px}}
