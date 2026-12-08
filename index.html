@@ -199,7 +199,8 @@ Nosso objetivo é proporcionar uma experiência única, com ambiente confortáve
       </div>
 
       <div class="panel reveal space-video-panel"><div class="spaceVideoBox spaceVideoBox--wide"><video class="spaceVideo" controls playsinline preload="metadata" aria-label="Conheça a nova Barbearia Dom Ruiz" width="910" height="512"><source src="/video-nova-dom-ruiz.mp4" type="video/mp4">Seu navegador não suporta vídeo.</video></div></div>
-      </div>
+      <div class="panel space-video-panel"><div class="dom-video-frame"><video id="domRuizVideo" class="dom-video-player" controls playsinline preload="none" aria-label="Vídeo da nova Barbearia Dom Ruiz" hidden></video><div id="domVideoCover" class="dom-video-cover"><button id="domVideoPlay" type="button" class="dom-video-play"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Conheça nosso novo espaço</span><small>Assistir ao vídeo · 42 segundos</small></button><p id="domVideoStatus" role="status" aria-live="polite"></p></div></div></div>
+</div>
   </section>
 
   <!-- Localização -->
@@ -394,5 +395,6 @@ Nosso objetivo é proporcionar uma experiência única, com ambiente confortáve
   </a>
 </div>
 <dialog id="booking" aria-labelledby="bookingTitle"><form id="bookingForm"><div class="booking-top"><span>AGENDAMENTO DOM RUIZ</span><button type="button" id="closeBooking" aria-label="Fechar">×</button></div><h2 id="bookingTitle"></h2><p id="bookingPrice"></p><label>Seu nome (opcional)<input id="customerName" autocomplete="given-name" placeholder="Como podemos te chamar?"></label><label>Dia de preferência (opcional)<input id="preferredDay" type="date"></label><label>Horário de preferência (opcional)<input id="preferredTime" type="time"></label><p class="booking-note">O horário será combinado e confirmado pela barbearia no WhatsApp.</p><button type="submit" class="btn btn--primary full">Enviar pedido pelo WhatsApp ↗</button></form></dialog><script src="script.js"></script><script src="preview-v3.js"></script>
+<script src="video-dom-ruiz.js" defer></script>
 </body>
 </html>
