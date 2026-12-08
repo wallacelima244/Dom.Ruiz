@@ -199,16 +199,15 @@ Nosso objetivo é proporcionar uma experiência única, com ambiente confortáve
       </div>
 
       
-      <div class="panel space-video-panel"><div class="dom-video-frame" style="display:block">
-  <video id="domRuizVideo" class="dom-video-player" src="/video-nova-dom-ruiz.mp4#t=0.1" controls playsinline preload="metadata" width="910" height="512" aria-label="Vídeo da nova Barbearia Dom Ruiz" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>
-  <div id="domVideoCover" class="dom-video-cover" style="position:absolute;inset:0;height:100%;background:linear-gradient(125deg,#101e2cf2,#1c3549e6);background-size:cover;background-position:center;align-content:center">
-    <button id="domVideoPlay" type="button" class="dom-video-play" style="border-radius:16px;padding:20px;background:#101e2caa;text-shadow:0 2px 10px #000">
-      <img id="domVideoLogo" src="logo.jpg.jpeg" alt="Dom Ruiz" width="76" height="76" style="width:76px;height:76px;object-fit:contain;border-radius:50%;border:1px solid #e6c38a66">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Conheça nosso novo espaço</span><small>Assistir ao vídeo · 42 segundos</small>
-    </button><p id="domVideoStatus" role="status" aria-live="polite"></p>
-    <a id="domVideoDirect" href="/video-nova-dom-ruiz.mp4" target="_blank" rel="noopener" style="font-size:12px;color:#e6c38a" hidden>Abrir vídeo diretamente</a>
+      <div class="panel space-video-panel" style="width:100%;max-width:390px;margin-inline:auto">
+  <div class="dom-video-frame" style="display:block;aspect-ratio:9/16;max-width:100%;background:#101e2c">
+    <video id="domRuizVideo" class="dom-video-player" controls playsinline preload="none" poster="/video-capa-dom-ruiz.jpg" width="512" height="910" aria-label="Vídeo da nova Barbearia Dom Ruiz" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+      <source src="/video-nova-dom-ruiz.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
   </div>
-</div></div>
+  <p id="domVideoStatus" role="status" aria-live="polite" style="text-align:center;font-size:12px;color:#b3c3d4;margin:8px 0 0" hidden>Não foi possível reproduzir. <a href="/video-nova-dom-ruiz.mp4" target="_blank" rel="noopener" style="color:#e6c38a">Abrir vídeo original</a>.</p>
+</div>
 </div>
   </section>
 
@@ -405,14 +404,7 @@ Nosso objetivo é proporcionar uma experiência única, com ambiente confortáve
 </div>
 <dialog id="booking" aria-labelledby="bookingTitle"><form id="bookingForm"><div class="booking-top"><span>AGENDAMENTO DOM RUIZ</span><button type="button" id="closeBooking" aria-label="Fechar">×</button></div><h2 id="bookingTitle"></h2><p id="bookingPrice"></p><label>Seu nome (opcional)<input id="customerName" autocomplete="given-name" placeholder="Como podemos te chamar?"></label><label>Dia de preferência (opcional)<input id="preferredDay" type="date"></label><label>Horário de preferência (opcional)<input id="preferredTime" type="time"></label><p class="booking-note">O horário será combinado e confirmado pela barbearia no WhatsApp.</p><button type="submit" class="btn btn--primary full">Enviar pedido pelo WhatsApp ↗</button></form></dialog><script src="script.js"></script><script src="preview-v3.js"></script>
 <script>
-(()=>{const video=document.getElementById('domRuizVideo'),cover=document.getElementById('domVideoCover'),btn=document.getElementById('domVideoPlay'),status=document.getElementById('domVideoStatus'),direct=document.getElementById('domVideoDirect'),logo=document.getElementById('domVideoLogo');let started=false,captured=false;
-function preview(){if(started||captured||video.readyState<2||!video.videoWidth)return;try{const c=document.createElement('canvas');c.width=Math.min(910,video.videoWidth);c.height=Math.round(c.width*video.videoHeight/video.videoWidth);c.getContext('2d').drawImage(video,0,0,c.width,c.height);cover.style.backgroundImage='linear-gradient(#09152255,#091522a0),url("'+c.toDataURL('image/jpeg',0.82)+'")';logo.hidden=true;captured=true;}catch(e){}}
-video.addEventListener('loadeddata',preview);video.addEventListener('seeked',preview);video.addEventListener('canplay',preview);
-function fail(){started=false;cover.hidden=false;btn.disabled=false;status.textContent='Não foi possível reproduzir. Tente novamente ou abra o vídeo diretamente.';direct.hidden=false;}
-video.addEventListener('error',fail);video.addEventListener('playing',()=>{cover.hidden=true;status.textContent='';direct.hidden=true;});
-btn.addEventListener('click',()=>{started=true;cover.hidden=true;status.textContent='';if(video.error){video.load();}const p=video.play();if(p&&p.catch)p.catch(()=>{if(video.error)fail();});});
-if(video.readyState>=2)preview();
-})();
+(()=>{const v=document.getElementById('domRuizVideo'),s=document.getElementById('domVideoStatus');if(!v||!s)return;v.addEventListener('error',()=>{s.hidden=false;},true);v.addEventListener('playing',()=>{s.hidden=true;});})();
 </script>
 </body>
 </html>
